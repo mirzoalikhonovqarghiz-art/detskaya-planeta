@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Угадай животное с Мишуном</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: linear-gradient(135deg, #dff6ff, #d9f7d5);
+  padding: 20px;
+}
+.game {
+  background: white;
+  max-width: 430px;
+  margin: 25px auto;
+  padding: 25px;
+  border-radius: 25px;
+  box-shadow: 0 5px 15px #aaa;
+}
+.bear { font-size: 65px; }
+h1 { color: #2675b8; }
+.animal { font-size: 100px; margin: 20px; }
+button {
+  font-size: 22px;
+  padding: 14px;
+  margin: 7px;
+  width: 90%;
+  border: none;
+  border-radius: 15px;
+  background: #64c7ff;
+  color: white;
+  cursor: pointer;
+}
+button:disabled { opacity: 0.7; }
+#message { font-size: 21px; min-height: 30px; }
+</style>
+</head>
+<body>
+
+<div class="game">
+  <div class="bear">🐻</div>
+  <h1>Угадай животное!</h1>
+  <p>Мишун приготовил тебе загадку.</p>
+
+  <div class="animal" id="animal">🦊</div>
+  <h2>Кто это?</h2>
+
+  <div id="answers"></div>
+  <p id="message">Выбери правильный ответ!</p>
+  <p>⭐ Очки: <span id="score">0</span></p>
+
+  <button onclick="newQuestion()">Следующая загадка ➡️</button>
+</div>
+
+<script>
+const questions = [
+  { animal: "🦊", answer: "Лиса", options: ["Кошка", "Лиса", "Собака", "Медведь"] },
+  { animal: "🐘", answer: "Слон", options: ["Лошадь", "Слон", "Тигр", "Заяц"] },
+  { animal: "🦁", answer: "Лев", options: ["Лев", "Волк", "Кот", "Лиса"] },
+  { animal: "🐧", answer: "Пингвин", options: ["Утка", "Орёл", "Пингвин", "Курица"] },
+  { animal: "🐸", answer: "Лягушка", options: ["Змея", "Черепаха", "Лягушка", "Рыба"] },
+  { animal: "🐼", answer: "Панда", options: ["Медведь", "Панда", "Коала", "Лиса"] }
+];
+
+let current = 0;
+let score = 0;
+
+function showQuestion() {
+  const q = questions[current];
+  document.getElementById("animal").textContent = q.animal;
+  document.getElementById("message").textContent = "Выбери правильный ответ!";
+  const area = document.getElementById("answers");
+  area.innerHTML = "";
+
+  q.options.forEach(option => {
+    const button = document.createElement("button");
+    button.textContent = option;
+    button.onclick = () => checkAnswer(option, button);
+    area.appendChild(button);
+  });
+}
+
+function checkAnswer(option, button) {
+  const buttons = document.querySelectorAll("#answers button");
+  buttons.forEach(b => b.disabled = true);
+
+  if (option === questions[current].answer) {
+    score++;
+    document.getElementById("score").textContent = score;
+    document.getElementById("message").textContent =
+      "🎉 Правильно! Мишун гордится тобой!";
+    button.style.background = "#42bd78";
+  } else {
+    document.getElementById("message").textContent =
+      "😊 Не страшно! Попробуй следующую загадку.";
+    button.style.background = "#ed7777";
+  }
+}
+
+function newQuestion() {
+  current = (current + 1) % questions.length;
+  showQuestion();
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>

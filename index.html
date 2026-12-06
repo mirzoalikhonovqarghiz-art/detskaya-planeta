@@ -3,63 +3,132 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Детская планета</title>
+<title>Детская планета — Мишун</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  text-align: center;
-  color: #26345b;
-  background: linear-gradient(#a8e7ff, #fff4cf);
+  color: #17366c;
+  background: #dff5ff;
 }
 
 header {
-  padding: 35px 15px;
+  background: #45b9f5;
+  padding: 18px;
+  text-align: center;
+  color: white;
 }
 
-h1 {
-  font-size: 38px;
-  color: #3455a4;
+.logo {
+  font-size: 34px;
+  font-weight: bold;
 }
 
-.mishun {
-  font-size: 110px;
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 15px;
+  background: #168de0;
 }
 
-p {
-  font-size: 19px;
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 10px 15px;
+  border-radius: 20px;
 }
 
-section {
-  padding: 20px;
+nav a:hover { background: #ffbf36; }
+
+.hero {
+  text-align: center;
+  padding: 45px 15px;
+  background: linear-gradient(#73d4ff, #d8f6ff, #a5e88d);
+}
+
+.bear {
+  font-size: 115px;
+}
+
+.hero h1 {
+  font-size: 42px;
+  color: #174eae;
+  margin: 10px;
+}
+
+.hero p {
+  font-size: 21px;
+}
+
+.welcome {
+  display: inline-block;
+  background: #ffce59;
+  padding: 15px 25px;
+  border-radius: 25px;
+  font-weight: bold;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  padding: 25px;
 }
 
 .card {
-  background: white;
-  max-width: 500px;
-  margin: 15px auto;
-  padding: 22px;
-  border-radius: 22px;
-  box-shadow: 0 5px 15px #8aa8bd55;
+  padding: 25px 15px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 5px 12px #55779933;
 }
 
+.card:nth-child(1) { background: #fff0a8; }
+.card:nth-child(2) { background: #b8eaff; }
+.card:nth-child(3) { background: #e8caff; }
+.card:nth-child(4) { background: #c9f5bc; }
+
+.card .emoji { font-size: 65px; }
+
+.card h2 { font-size: 23px; }
+
 button {
-  background: #ff9e43;
-  border: none;
-  padding: 14px 25px;
-  border-radius: 30px;
-  font-size: 18px;
+  background: #ff941e;
   color: white;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 25px;
+  font-size: 17px;
+  font-weight: bold;
   cursor: pointer;
 }
 
-footer {
+button:hover { transform: scale(1.05); }
+
+.content {
+  background: white;
+  margin: 20px;
   padding: 25px;
+  border-radius: 22px;
+  text-align: center;
+}
+
+footer {
+  background: #0752a5;
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+
+@media(max-width: 600px) {
+  .hero h1 { font-size: 31px; }
+  .cards { padding: 12px; }
+  .bear { font-size: 85px; }
 }
 </style>
 </head>
@@ -67,40 +136,75 @@ footer {
 <body>
 
 <header>
-  <div class="mishun">🐻</div>
-  <h1>Детская планета</h1>
-  <p>Добро пожаловать в мир сказок и приключений!</p>
-  <p>Здесь живёт наш друг Мишун!</p>
+  <div class="logo">⭐ Детская планета 🐻</div>
+  <p>Мир знаний, сказок и доброты!</p>
 </header>
 
-<section>
+<nav>
+  <a href="#home">🏠 Главная</a>
+  <a href="#stories">📖 Сказки</a>
+  <a href="#games">🎮 Игры</a>
+  <a href="#cartoons">🎬 Мультфильмы</a>
+  <a href="#english">🌍 English</a>
+</nav>
 
-  <div class="card">
-    <h2>📖 Волшебные сказки</h2>
+<section class="hero" id="home">
+  <div class="bear">🐻</div>
+  <h1>Добро пожаловать!</h1>
+  <p>Здесь живёт наш лучший друг Мишун!</p>
+  <div class="welcome">
+    Вместе мы отправимся в удивительный мир приключений ❤️
+  </div>
+</section>
+
+<section class="cards">
+
+  <div class="card" id="stories">
+    <div class="emoji">📚</div>
+    <h2>Волшебные сказки</h2>
     <p>Интересные истории для маленьких мечтателей.</p>
-    <button onclick="alert('Скоро здесь появятся сказки!')">
-      Читать сказки
-    </button>
+    <button onclick="showStory()">Читать сказки</button>
   </div>
 
-  <div class="card">
-    <h2>🎨 Игры и развлечения</h2>
-    <p>Весёлый мир игр вместе с Мишуном.</p>
-    <button onclick="alert('Скоро здесь появятся игры!')">
-      Играть
-    </button>
+  <div class="card" id="games">
+    <div class="emoji">🎮</div>
+    <h2>Игры и развлечения</h2>
+    <p>Весёлые игры вместе с Мишуном.</p>
+    <button onclick="playGame()">Играть</button>
   </div>
 
-  <div class="card">
-    <h2>🎬 Мультфильмы</h2>
-    <p>Скоро здесь появятся наши мультфильмы!</p>
+  <div class="card" id="cartoons">
+    <div class="emoji">🎬</div>
+    <h2>Мультфильмы</h2>
+    <p>Добрые мультфильмы для детей.</p>
+    <button onclick="alert('Скоро здесь появятся мультфильмы!')">Смотреть</button>
+  </div>
+
+  <div class="card" id="english">
+    <div class="emoji">🌍</div>
+    <h2>Учимся английскому</h2>
+    <p>Изучаем английский вместе с Мишуном.</p>
+    <button onclick="alert('Hello! Привет!')">Начать</button>
   </div>
 
 </section>
 
+<div class="content" id="story">
+  <h2>🐻 Привет от Мишуна!</h2>
+  <p>Я Мишун! Давай вместе узнавать новое,
+  читать сказки и путешествовать!</p>
+</div>
+
 <footer>
-  <p>© 2026 Детская планета 🐻</p>
+  <p>© 2026 Детская планета</p>
+  <p>🐻 Вместе к большим мечтам!</p>
 </footer>
 
-</body>
-</html>
+<script>
+function showStory() {
+  document.getElementById("story").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function playGame() {

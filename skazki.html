@@ -3,99 +3,146 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Библиотека сказок — Детская планета</title>
+<title>Бузаки Ҷингилапо — Детская планета</title>
 
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#eaf7ff;
-  color:#34405d;
+* {
+  box-sizing: border-box;
 }
-header{
-  background:white;
-  padding:18px;
-  text-align:center;
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(180deg, #e1f6ff, #fff4e5);
+  color: #34405d;
 }
-header h1{
-  color:#ff9638;
-  margin:0;
+
+header {
+  text-align: center;
+  padding: 18px;
+  background: white;
 }
-header a{
-  color:#ff9638;
-  text-decoration:none;
-  font-weight:bold;
+
+header a {
+  color: #ff9638;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 22px;
 }
-.intro{
-  text-align:center;
-  padding:35px 15px;
-  background:linear-gradient(135deg,#55c9ef,#a18cf4,#f6a4ca);
-  color:white;
+
+.book {
+  max-width: 850px;
+  margin: 25px auto;
+  padding: 15px;
 }
-.intro h2{font-size:30px}
-.intro p{font-size:17px;line-height:1.5}
-.container{
-  max-width:900px;
-  margin:25px auto;
-  padding:15px;
+
+.heading {
+  text-align: center;
 }
-.book-card{
-  background:white;
-  border-radius:24px;
-  padding:20px;
-  box-shadow:0 6px 20px #0001;
-  text-align:center;
+
+.heading h1 {
+  color: #ed8737;
+  font-size: 30px;
 }
-.cover{
-  background:linear-gradient(145deg,#fff1b8,#c9edff);
-  border-radius:18px;
-  padding:25px 15px;
+
+.heading p {
+  color: #68758a;
 }
-.cover .animals{font-size:65px}
-.cover h2{
-  color:#d66b32;
-  font-size:29px;
+
+.page {
+  background: white;
+  padding: 12px;
+  border-radius: 24px;
+  box-shadow: 0 8px 25px #26365c20;
 }
-.cover p{color:#52617c}
-.read{
-  display:inline-block;
-  margin:15px 0;
-  padding:15px 28px;
-  background:#ffc83d;
-  color:#443000;
-  border-radius:30px;
-  text-decoration:none;
-  font-weight:bold;
+
+.picture {
+  width: 100%;
+  aspect-ratio: 384 / 341;
+  border-radius: 16px;
+  background-image: url("buzaki-pages.png");
+  background-size: 400% 300%;
+  background-repeat: no-repeat;
+  background-position: 0% 0%;
 }
-.reader{
-  margin-top:25px;
-  background:#f5faff;
-  border-radius:18px;
-  padding:12px;
+
+.counter {
+  text-align: center;
+  color: #758198;
+  margin: 15px 0 8px;
+  font-weight: bold;
 }
-.reader h3{color:#5266a5}
-iframe{
-  width:100%;
-  height:650px;
-  border:0;
-  border-radius:12px;
-  background:white;
+
+.progress {
+  height: 8px;
+  background: #e4edf4;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 12px 0 20px;
 }
-.note{
-  font-size:14px;
-  color:#718096;
-  line-height:1.5;
+
+.progress-bar {
+  height: 100%;
+  width: 8.33%;
+  background: #55c99b;
+  transition: .3s;
 }
-footer{
-  background:white;
-  text-align:center;
-  padding:25px;
-  margin-top:30px;
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
-@media(max-width:600px){
-  iframe{height:520px}
-  .cover h2{font-size:24px}
+
+button {
+  border: 0;
+  padding: 14px 23px;
+  border-radius: 30px;
+  background: #ffc83d;
+  color: #443000;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.home {
+  display: block;
+  margin: 20px auto;
+  text-align: center;
+  color: #5684aa;
+  text-decoration: none;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #718096;
+}
+
+@media(max-width:500px) {
+  .book {
+    padding: 10px;
+  }
+
+  .heading h1 {
+    font-size: 25px;
+  }
+
+  .page {
+    padding: 7px;
+  }
+
+  button {
+    padding: 12px 17px;
+    font-size: 14px;
+  }
 }
 </style>
 </head>
@@ -103,69 +150,105 @@ footer{
 <body>
 
 <header>
-  <a href="index.html">
-    🌍 ДЕТСКАЯ ПЛАНЕТА
-  </a>
-  <p>Мир сказок, знаний и приключений!</p>
+  <a href="index.html">🌍 ДЕТСКАЯ ПЛАНЕТА</a>
+  <p>📚 Волшебная библиотека</p>
 </header>
 
-<section class="intro">
-  <h2>📚 Волшебная библиотека</h2>
-  <p>
-    Здесь живут добрые сказки,
-    удивительные герои и большие приключения!
-  </p>
-  <div style="font-size:45px">🐻 📖 ✨ 🌈</div>
-</section>
+<main class="book">
 
-<main class="container">
+  <div class="heading">
+    <h1>🐐 Бузаки Ҷингилапо</h1>
+    <p>Сказка о маме-козе и четырёх козлятах</p>
+  </div>
 
-  <section class="book-card">
+  <div class="page">
+    <div class="picture" id="picture"></div>
+  </div>
 
-    <div class="cover">
-      <div class="animals">🐐 🐐 🐐 🐐</div>
-      <h2>Бузаки Ҷингилапо</h2>
-      <p>
-        Сказка о маме-козе и четырёх козлятах
-      </p>
-      <p>Для детей 3–5 лет</p>
-    </div>
+  <div class="counter" id="counter">
+    Страница 1 из 12
+  </div>
 
-    <h3>Первая книга нашей библиотеки ❤️</h3>
+  <div class="progress">
+    <div class="progress-bar" id="progress"></div>
+  </div>
 
-    <p>
-      История о семье, смелости, осторожности
-      и маминой любви.
-    </p>
+  <div class="controls">
+    <button id="back" onclick="changePage(-1)">
+      ← Назад
+    </button>
 
-    <a class="read" href="buzaki-jingilapo.pdf"
-       target="_blank">
-      📖 Читать всю сказку
-    </a>
+    <button id="next" onclick="changePage(1)">
+      Вперёд →
+    </button>
+  </div>
 
-    <div class="reader">
-      <h3>Открой книгу прямо здесь</h3>
-
-      <iframe
-        src="buzaki-jingilapo.pdf#toolbar=1&navpanes=0"
-        title="Бузаки Ҷингилапо">
-      </iframe>
-
-      <p class="note">
-        Если книга не отображается на телефоне,
-        нажми «Читать всю сказку» выше.
-      </p>
-    </div>
-
-  </section>
+  <a class="home" href="index.html">
+    🏠 Вернуться на главную
+  </a>
 
 </main>
 
 <footer>
-  🐻 Юрхъак приглашает тебя читать новые сказки!
+  🐻 Юрхъак приглашает читать новые сказки!
   <p>© Детская планета</p>
-  <a href="index.html">Вернуться на главную</a>
 </footer>
+
+<script>
+const picture = document.getElementById("picture");
+const counter = document.getElementById("counter");
+const progress = document.getElementById("progress");
+const back = document.getElementById("back");
+const next = document.getElementById("next");
+
+const totalPages = 12;
+let currentPage = 0;
+
+function showPage() {
+  const column = currentPage % 4;
+  const row = Math.floor(currentPage / 4);
+
+  const x = column * 100 / 3;
+  const y = row * 100 / 2;
+
+  picture.style.backgroundPosition =
+    x + "% " + y + "%";
+
+  counter.textContent =
+    "Страница " + (currentPage + 1) +
+    " из " + totalPages;
+
+  progress.style.width =
+    ((currentPage + 1) / totalPages * 100) + "%";
+
+  back.disabled = currentPage === 0;
+
+  next.textContent =
+    currentPage === totalPages - 1
+      ? "Сначала ↻"
+      : "Вперёд →";
+}
+
+function changePage(direction) {
+  if (currentPage === totalPages - 1 && direction === 1) {
+    currentPage = 0;
+  } else {
+    currentPage = Math.max(
+      0,
+      Math.min(totalPages - 1, currentPage + direction)
+    );
+  }
+  }
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "ArrowRight") changePage(1);
+  if (event.key === "ArrowLeft") changePage(-1);
+});
+
+showPage();
+</script>
 
 </body>
 </html>
+
+  showPage();

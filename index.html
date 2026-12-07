@@ -1,220 +1,207 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta 
-  name="google-site-verification" 
-  content="oHqWW3QrE5A86V3VlXkzi_mm1CgJu_MSbtE8RzIwsDk" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Детская планета — Юрхъак</title>
-
+<title>Детская планета</title>
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  color: #17366c;
-  background: #dff5ff;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#eaf8ff;
+ color:#26365c;
 }
-
-header {
-  background: #45b9f5;
-  padding: 18px;
-  text-align: center;
-  color: white;
+header{
+ padding:20px;
+ text-align:center;
+ background:white;
 }
-
-.logo {
-  font-size: 34px;
-  font-weight: bold;
+header h1{
+ margin:0;
+ font-size:30px;
+ color:#ff9638;
 }
-
-nav {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding: 15px;
-  background: #168de0;
+header p{margin:8px 0 0}
+.hero{
+ position:relative;
+ overflow:hidden;
+ text-align:center;
+ padding:35px 15px 45px;
+ background:linear-gradient(145deg,#39c9f5,#8b7bfa,#f58bd0);
+ color:white;
 }
-
-nav a {
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
-  padding: 10px 15px;
-  border-radius: 20px;
+.hero:before{
+ content:"";
+ position:absolute;
+ width:250px;height:250px;
+ background:#fff4;
+ border-radius:50%;
+ top:-100px;left:-80px;
 }
-
-nav a:hover { background: #ffbf36; }
-
-.hero {
-  text-align: center;
-  padding: 45px 15px;
-  background: linear-gradient(#73d4ff, #d8f6ff, #a5e88d);
+.hero:after{
+ content:"";
+ position:absolute;
+ width:200px;height:200px;
+ background:#fff3;
+ border-radius:50%;
+ bottom:-100px;right:-60px;
 }
-
-.bear {
-  font-size: 115px;
+.hero h2{
+ font-size:32px;
+ margin:10px 0;
+ position:relative;
+ z-index:1;
 }
-
-.hero h1 {
-  font-size: 42px;
-  color: #174eae;
-  margin: 10px;
+.hero p{
+ font-size:18px;
+ line-height:1.5;
+ position:relative;
+ z-index:1;
 }
-
-.hero p {
-  font-size: 21px;
+.character{
+ font-size:125px;
+ line-height:1.3;
+ position:relative;
+ z-index:1;
+ animation:bounce 2.5s infinite;
 }
-
-.welcome {
-  display: inline-block;
-  background: #ffce59;
-  padding: 15px 25px;
-  border-radius: 25px;
-  font-weight: bold;
+@keyframes bounce{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-12px)}
 }
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
-  padding: 25px;
+.space{
+ font-size:65px;
+ margin:12px;
+ position:relative;
+ z-index:1;
 }
-
-.card {
-  padding: 25px 15px;
-  border-radius: 25px;
-  text-align: center;
-  box-shadow: 0 5px 12px #55779933;
+.decor{
+ font-size:30px;
+ position:relative;
+ z-index:1;
 }
-
-.card:nth-child(1) { background: #fff0a8; }
-.card:nth-child(2) { background: #b8eaff; }
-.card:nth-child(3) { background: #e8caff; }
-.card:nth-child(4) { background: #c9f5bc; }
-
-.card .emoji { font-size: 65px; }
-
-.card h2 { font-size: 23px; }
-
-button {
-  background: #ff941e;
-  color: white;
-  border: none;
-  padding: 13px 22px;
-  border-radius: 25px;
-  font-size: 17px;
-  font-weight: bold;
-  cursor: pointer;
+.start{
+ display:inline-block;
+ background:#ffcf35;
+ color:#443000;
+ text-decoration:none;
+ font-weight:bold;
+ font-size:18px;
+ padding:16px 30px;
+ border-radius:35px;
+ box-shadow:0 5px 0 #d99b14;
+ position:relative;
+ z-index:1;
 }
-
-button:hover { transform: scale(1.05); }
-
-.content {
-  background: white;
-  margin: 20px;
-  padding: 25px;
-  border-radius: 22px;
-  text-align: center;
+.start:active{transform:translateY(3px)}
+.worlds{
+ max-width:1000px;
+ margin:30px auto;
+ padding:15px;
 }
-
-footer {
-  background: #0752a5;
-  color: white;
-  text-align: center;
-  padding: 25px;
+.worlds h2{text-align:center}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:17px;
 }
-
-@media(max-width: 600px) {
-  .hero h1 { font-size: 31px; }
-  .cards { padding: 12px; }
-  .bear { font-size: 85px; }
+.world{
+ display:block;
+ padding:22px 12px;
+ border-radius:24px;
+ text-align:center;
+ text-decoration:none;
+ color:#26365c;
+ box-shadow:0 5px 14px #0001;
+ transition:.2s;
+}
+.world:hover{transform:translateY(-5px)}
+.emoji{font-size:55px}
+.world h3{margin:10px}
+.world p{font-size:14px}
+.earth{background:#c9f4d0}
+.spaceworld{background:#dcd4ff}
+.math{background:#fff0ae}
+.tales{background:#ffd8e7}
+.discovery{background:#c8edff}
+footer{
+ text-align:center;
+ padding:25px;
+ background:white;
+ margin-top:30px;
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">⭐ Детская планета 🐻</div>
-  <p>Мир знаний, сказок и доброты!</p>
+<h1>🌍 ДЕТСКАЯ ПЛАНЕТА</h1>
+<p>Мир сказок, знаний и приключений!</p>
 </header>
 
-<nav>
-  <a href="#home">🏠 Главная</a>
- <a href="skazki.html">📖 Сказки</a>
-  <a href="#games">🎮 Игры</a>
-  <a href="#cartoons">🎬 Мультфильмы</a>
-  <a href="#english">🌍 English</a>
-</nav>
+<section class="hero">
+<div class="decor">🌈 ⭐ ☁️ ✨ 🌟</div>
 
-<section class="hero" id="home">
-  <div class="bear">🐻</div>
-  <h1>Добро пожаловать!</h1>
-  <p>Здесь живёт наш лучший друг Юрхъак!</p>
-  <div class="welcome">
-    Вместе мы отправимся в удивительный мир приключений ❤️
-  </div>
-</section>
+<div class="character">🐻</div>
 
-<section class="cards">
+<h2>Привет, друзья!</h2>
+<p>Я Юрхъак! 🐻<br>
+Добро пожаловать в мой волшебный мир!</p>
 
-  <div class="card" id="stories">
-    <div class="emoji">📚</div>
-    <h2>Волшебные сказки</h2>
-    <p>Интересные истории для маленьких мечтателей.</p>
-    <a href="skazki.html">
-<button>Читать сказки 📚</button>
-</a>
-  </div>
+<div class="space">🚀 🪐</div>
 
-  <div class="card" id="games">
-    <div class="emoji">🎮</div>
-    <h2>Игры и развлечения</h2>
-    <p>Весёлые игры вместе с Юрхъаком.</p>
-    <a href="matematika.html">
-  <button>🐻 Играть с Юрхъаком</button>
-</a>
-    <a href="ugaday.html">
-  <button>🐾 Угадай животное</button>
-</a>
-  </div>
+<p>Здесь нас ждут сказки, игры и удивительные открытия!</p>
 
-  <div class="card" id="cartoons">
-    <div class="emoji">🎬</div>
-    <h2>Мультфильмы</h2>
-    <p>Добрые мультфильмы для детей.</p>
-    <button onclick="alert('Скоро здесь появятся мультфильмы!')">Смотреть</button>
-  </div>
+<a class="start" href="#worlds">🚀 Начать путешествие</a>
 
-  <div class="card" id="english">
-    <div class="emoji">🌍</div>
-    <h2>Учимся английскому</h2>
-    <p>Изучаем английский вместе с Юрхъаком.</p>
-    <button onclick="alert('Hello! Привет!')">Начать</button>
-  </div>
-
-</section>
-
-<div class="content" id="story">
-  <h2>🐻 Привет от Юрхъак!</h2>
-  <p>Я Юрхъак! Давай вместе узнавать новое,
-  читать сказки и путешествовать!</p>
+<div class="decor" style="margin-top:25px">
+🌸 🌼 🎈 ⭐ 🎵
 </div>
+</section>
+
+<section class="worlds" id="worlds">
+<h2>✨ Выбери свою планету</h2>
+
+<div class="grid">
+
+<a class="world earth" href="#earth">
+<div class="emoji">🌍</div>
+<h3>Земная планета</h3>
+<p>Буквы, чтение, животные и природа</p>
+</a>
+
+<a class="world spaceworld" href="#space">
+<div class="emoji">🚀</div>
+<h3>Космическая планета</h3>
+<p>Английский язык с нуля</p>
+</a>
+
+<a class="world math" href="#math">
+<div class="emoji">🔢</div>
+<h3>Планета математики</h3>
+<p>Числа, счёт и интересные игры</p>
+</a>
+
+<a class="world tales" href="#tales">
+<div class="emoji">📚</div>
+<h3>Планета сказок</h3>
+<p>Картинки, рассказы и комиксы</p>
+</a>
+
+<a class="world discovery" href="#discovery">
+<div class="emoji">🔬</div>
+<h3>Планета открытий</h3>
+<p>Наука, природа и эксперименты</p>
+</a>
+
+</div>
+</section>
 
 <footer>
-  <p>© 2026 Детская планета</p>
-  <p>🐻 Вместе к большим мечтам!</p>
+🐻 Юрхъак ждёт тебя! До новых приключений!
+<p>© Детская планета</p>
 </footer>
 
-<script>
-function showStory() {
-  document.getElementById("story").scrollIntoView({
-    behavior: "smooth"
-  });
-}
-
-function playGame() {
+</body>
+</html>

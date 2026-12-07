@@ -1,117 +1,171 @@
-<path d="M405 298 Q440 320 475 298 L470 313 Q440 330 410 313Z" fill="#ffcf43"/>
- <ellipse cx="405" cy="385" rx="24" ry="13" fill="#eee"/>
- <ellipse cx="475" cy="385" rx="24" ry="13" fill="#eee"/>
-</g>`;
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Библиотека сказок — Детская планета</title>
 
-function scene(stage){
- let blocks = `
- <rect x="70" y="380" width="65" height="65" rx="8" fill="#ffca42"/>
- <rect x="135" y="380" width="65" height="65" rx="8" fill="#ff7c91"/>
- <rect x="102" y="315" width="65" height="65" rx="8" fill="#63c7e9"/>`;
-
- if(stage===2) blocks = `
- <rect x="70" y="400" width="60" height="45" rx="8" fill="#ffca42" transform="rotate(15 100 420)"/>
- <rect x="170" y="390" width="60" height="45" rx="8" fill="#ff7c91" transform="rotate(-20 200 410)"/>
- <rect x="120" y="355" width="60" height="45" rx="8" fill="#63c7e9" transform="rotate(30 150 375)"/>`;
-
- if(stage>=3) blocks = `
- <rect x="70" y="380" width="65" height="65" rx="8" fill="#ffca42"/>
- <rect x="135" y="380" width="65" height="65" rx="8" fill="#ff7c91"/>
- <rect x="102" y="315" width="65" height="65" rx="8" fill="#63c7e9"/>
- <path d="M70 380 L135 315 L200 380" fill="#ff9d45"/>`;
-
- return `
- <svg viewBox="0 0 600 470" xmlns="http://www.w3.org/2000/svg">
- <rect width="600" height="470" fill="#a9eaff"/>
- <circle cx="500" cy="80" r="48" fill="#ffe36a"/>
- <path d="M0 300 Q150 220 300 300 T600 280 V470 H0Z" fill="#8bdc91"/>
- <path d="M0 370 Q180 310 350 370 T600 340 V470 H0Z" fill="#5bc879"/>
- <g fill="#fff">
-  <circle cx="90" cy="100" r="24"/>
-  <circle cx="115" cy="95" r="30"/>
-  <circle cx="140" cy="105" r="22"/>
- </g>
- <g fill="#ffdf72">
-  <circle cx="40" cy="340" r="7"/>
-  <circle cx="550" cy="350" r="7"/>
-  <circle cx="350" cy="420" r="7"/>
- </g>
- ${blocks}
- ${bear}
- ${rabbit}
- </svg>`;
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#eaf7ff;
+  color:#34405d;
 }
-
-const pages = [
- {
- title:"Юрхъак и маленький зайчонок",
- text:"Однажды в зелёном лесу медвежонок Юрхъак построил красивый домик из деревянных кубиков. Вдруг к нему пришёл маленький зайчонок Пушок.",
- stage:1
- },
- {
- title:"Новый друг",
- text:"— Какой красивый домик! Можно я тоже поиграю? — спросил Пушок. — Конечно! — улыбнулся Юрхъак.",
- stage:1
- },
- {
- title:"Ой, что случилось?",
- text:"Пушок поставил кубик на крышу. Домик покачнулся и рассыпался! Юрхъак расстроился, а Пушок опустил ушки.",
- stage:2
- },
- {
- title:"Давай попробуем вместе",
- text:"— Прости меня, я не хотел, — сказал зайчонок. Юрхъак немного подумал и ответил: — Я расстроился. Но давай построим новый дом вместе?",
- stage:3
- },
- {
- title:"Самый красивый домик",
- text:"Юрхъак строил стены, а Пушок делал крышу. Вместе они построили домик ещё красивее прежнего!",
- stage:3
- },
- {
- title:"Друзья",
- text:"— Вместе у нас получилось лучше! — засмеялся Юрхъак. И друзья отправились пить ягодный чай. С тех пор они всегда помогали друг другу.",
- stage:3
- },
- {
- title:"Давай подумаем!",
- text:"Почему Юрхъак расстроился? Почему Пушок извинился? Как друзья решили проблему? А ты любишь играть вместе с друзьями?",
- stage:3
- }
-];
-
-let current=0;
-
-function showPage(){
- const p=pages[current];
-
- document.getElementById("picture").innerHTML=scene(p.stage);
- document.getElementById("title").textContent=p.title;
- document.getElementById("text").textContent=p.text;
- document.getElementById("number").textContent=
- "Страница "+(current+1)+" из "+pages.length;
-
- document.getElementById("back").disabled=current===0;
-
- document.getElementById("next").textContent=
- current===pages.length-1 ? "Сначала ↻" : "Далее →";
-
- document.getElementById("progress").style.width=
- ((current+1)/pages.length*100)+"%";
+header{
+  background:white;
+  padding:18px;
+  text-align:center;
 }
-
-function changePage(direction){
- if(current===pages.length-1 && direction===1){
-  current=0;
- }else{
-  current=Math.max(0,Math.min(pages.length-1,current+direction));
- }
- showPage();
+header h1{
+  color:#ff9638;
+  margin:0;
 }
+header a{
+  color:#ff9638;
+  text-decoration:none;
+  font-weight:bold;
+}
+.intro{
+  text-align:center;
+  padding:35px 15px;
+  background:linear-gradient(135deg,#55c9ef,#a18cf4,#f6a4ca);
+  color:white;
+}
+.intro h2{font-size:30px}
+.intro p{font-size:17px;line-height:1.5}
+.container{
+  max-width:900px;
+  margin:25px auto;
+  padding:15px;
+}
+.book-card{
+  background:white;
+  border-radius:24px;
+  padding:20px;
+  box-shadow:0 6px 20px #0001;
+  text-align:center;
+}
+.cover{
+  background:linear-gradient(145deg,#fff1b8,#c9edff);
+  border-radius:18px;
+  padding:25px 15px;
+}
+.cover .animals{font-size:65px}
+.cover h2{
+  color:#d66b32;
+  font-size:29px;
+}
+.cover p{color:#52617c}
+.read{
+  display:inline-block;
+  margin:15px 0;
+  padding:15px 28px;
+  background:#ffc83d;
+  color:#443000;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:bold;
+}
+.reader{
+  margin-top:25px;
+  background:#f5faff;
+  border-radius:18px;
+  padding:12px;
+}
+.reader h3{color:#5266a5}
+iframe{
+  width:100%;
+  height:650px;
+  border:0;
+  border-radius:12px;
+  background:white;
+}
+.note{
+  font-size:14px;
+  color:#718096;
+  line-height:1.5;
+}
+footer{
+  background:white;
+  text-align:center;
+  padding:25px;
+  margin-top:30px;
+}
+@media(max-width:600px){
+  iframe{height:520px}
+  .cover h2{font-size:24px}
+}
+</style>
+</head>
 
-showPage();
+<body>
 
-</script>
+<header>
+  <a href="index.html">
+    🌍 ДЕТСКАЯ ПЛАНЕТА
+  </a>
+  <p>Мир сказок, знаний и приключений!</p>
+</header>
+
+<section class="intro">
+  <h2>📚 Волшебная библиотека</h2>
+  <p>
+    Здесь живут добрые сказки,
+    удивительные герои и большие приключения!
+  </p>
+  <div style="font-size:45px">🐻 📖 ✨ 🌈</div>
+</section>
+
+<main class="container">
+
+  <section class="book-card">
+
+    <div class="cover">
+      <div class="animals">🐐 🐐 🐐 🐐</div>
+      <h2>Бузаки Ҷингилапо</h2>
+      <p>
+        Сказка о маме-козе и четырёх козлятах
+      </p>
+      <p>Для детей 3–5 лет</p>
+    </div>
+
+    <h3>Первая книга нашей библиотеки ❤️</h3>
+
+    <p>
+      История о семье, смелости, осторожности
+      и маминой любви.
+    </p>
+
+    <a class="read" href="buzaki-jingilapo.pdf"
+       target="_blank">
+      📖 Читать всю сказку
+    </a>
+
+    <div class="reader">
+      <h3>Открой книгу прямо здесь</h3>
+
+      <iframe
+        src="buzaki-jingilapo.pdf#toolbar=1&navpanes=0"
+        title="Бузаки Ҷингилапо">
+      </iframe>
+
+      <p class="note">
+        Если книга не отображается на телефоне,
+        нажми «Читать всю сказку» выше.
+      </p>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  🐻 Юрхъак приглашает тебя читать новые сказки!
+  <p>© Детская планета</p>
+  <a href="index.html">Вернуться на главную</a>
+</footer>
 
 </body>
 </html>

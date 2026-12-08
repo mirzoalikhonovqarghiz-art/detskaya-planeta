@@ -1,0 +1,25 @@
+message.textContent='Нажми «Ударить лаш», чтобы начать игру!';
+ buttons(true,false,false);
+};
+
+const clock=new THREE.Clock();
+function animate(){
+ requestAnimationFrame(animate);
+ const time=clock.getElapsedTime();
+
+ if(!busy){
+  p1.root.position.y=Math.sin(time*2.5)*.025;
+  p2.root.position.y=Math.sin(time*2.2+1)*.025;
+  p1.head.rotation.y=Math.sin(time*1.1)*.05;
+  p2.head.rotation.y=Math.sin(time*1.2)*.05;
+ }
+
+ camera.position.lerp(cameraGoal,.035);
+ camera.lookAt(lookGoal);
+ renderer.render(scene,camera);
+}
+animate();
+buttons(true,false,false);
+</script>
+</body>
+</html>
